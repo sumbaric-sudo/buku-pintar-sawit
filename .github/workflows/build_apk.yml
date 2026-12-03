@@ -1,0 +1,42 @@
+name: Rakit APK Buku Pintar Sawit
+
+on:
+  workflow_dispatch: # Memunculkan tombol "Run workflow" manual di browser
+  push:
+    branches: [ main ]
+
+jobs:
+  rakit_apk:
+    name: Kompilasi APK Android (arm64)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Ambil Kode Proyek
+        uses: actions/checkout@v4
+
+      - name: 2. Siapkan Mesin Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: 3. Unduh Paket & Rakit Database Lokal
+        run: |
+          flutter pub get
+          if grep -q "build_runner" pubspec.yaml; then
+            dart run build_runner build --delete-conflicting-outputs
+          fi
+
+      - name: 4. Kompilasi File APK Rilis
+        run: |
+          flutter build apk --release \
+            --target-platform android-arm64 \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
+
+      - name: 5. Bungkus File APK untuk Diunduh
+        uses: actions/upload-artifact@v4
+        with:
+          name: BukuPintarSawit-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          retention-days: 30
