@@ -1,0 +1,16 @@
+CARA UNGGAH FOLDER PROYEK INI KE GITHUB UNTUK MERAKIT APK:
+
+1. Ekstrak (buka) file buku_pintar_sawit_project.zip ini di laptop/HP Anda.
+   Di dalamnya akan terlihat folder dan file berikut:
+   - folder: android
+   - folder: lib
+   - folder: test
+   - file: pubspec.yaml
+   - file: README.md
+
+2. Buka halaman proyek GitHub Anda (buku-pintar-sawit) di browser.
+3. Klik tab "Code" -> klik "Add file" -> pilih "Upload files".
+4. Blok/pilih SEMUA isi di dalam folder hasil ekstrak tadi (android, lib, test, pubspec.yaml, README.md), lalu seret (drag & drop) ke kotak unggah di browser GitHub.
+5. Tunggu semua file selesai diunggah, lalu klik tombol hijau "Commit changes".
+6. Klik tab "Actions" -> pilih "Rakit APK Buku Pintar Sawit" -> klik "Run workflow" -> klik tombol hijau "Run workflow".
+7. Tunggu sekitar 5 menit hingga muncul centang hijau, lalu klik proses tersebut dan unduh "BukuPintarSawit-APK" di bagian paling bawah (Artifacts).
