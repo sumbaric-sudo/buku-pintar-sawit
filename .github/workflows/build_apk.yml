@@ -1,42 +1,32 @@
-name: Rakit APK Buku Pintar Sawit
+name: buku_pintar_sawit
+description: Aplikasi asisten agronomi dan pencatatan kebun kelapa sawit offline-first.
+publish_to: 'none'
+version: 1.0.0+1
 
-on:
-  workflow_dispatch: # Memunculkan tombol "Run workflow" manual di browser
-  push:
-    branches: [ main ]
+environment:
+  sdk: '>=3.3.0 <4.0.0'
 
-jobs:
-  rakit_apk:
-    name: Kompilasi APK Android (arm64)
-    runs-on: ubuntu-latest
+dependencies:
+  flutter:
+    sdk: flutter
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  shared_preferences: ^2.3.2
+  geolocator: ^13.0.1
+  http: ^1.2.2
+  pdf: ^3.11.1
+  printing: ^5.13.3
+  share_plus: ^10.0.2
+  intl: ^0.19.0
+  uuid: ^4.5.1
+  connectivity_plus: ^6.0.5
+  supabase_flutter: ^2.8.0
 
-    steps:
-      - name: 1. Ambil Kode Proyek
-        uses: actions/checkout@v4
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
 
-      - name: 2. Siapkan Mesin Flutter
-        uses: subosito/flutter-action@v2
-        with:
-          channel: 'stable'
-          cache: true
-
-      - name: 3. Unduh Paket & Rakit Database Lokal
-        run: |
-          flutter pub get
-          if grep -q "build_runner" pubspec.yaml; then
-            dart run build_runner build --delete-conflicting-outputs
-          fi
-
-      - name: 4. Kompilasi File APK Rilis
-        run: |
-          flutter build apk --release \
-            --target-platform android-arm64 \
-            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
-            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }}
-
-      - name: 5. Bungkus File APK untuk Diunduh
-        uses: actions/upload-artifact@v4
-        with:
-          name: BukuPintarSawit-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
-          retention-days: 30
+flutter:
+  uses-material-design: true
